@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174ea6">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rising Star Classes Admin</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f8;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+button {
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Rising Star Classes</h1>
+<h2>Teacher Admin Panel</h2>
+<p>Shantanu Rai Sir</p>
+
+<label>Choose Class</label>
+<select id="className">
+<option>All Classes</option>
+<option>Class 6</option>
+<option>Class 7</option>
+<option>Class 8</option>
+<option>Class 9</option>
+<option>Class 10</option>
+</select>
+
+<label>Post Type</label>
+<select id="postType">
+<option>Notice</option>
+<option>Notes</option>
+<option>Homework</option>
+</select>
+
+<label>Title</label>
+<input id="postTitle" placeholder="Enter title">
+
+<label>Details</label>
+<textarea id="postDetails" rows="5"
+placeholder="Write details here"></textarea>
+
+<button onclick="publishPost()">
+    Publish Post
+</button>
+</div>
+</body>
+</html>
+
+<script>
+function publishPost() {
+    const className = document.getElementById("className").value;
+    const type = document.getElementById("postType").value;
+    const title = document.getElementById("postTitle").value.trim();
+    const details = document.getElementById("postDetails").value.trim();
+
+    if (!title || !details) {
+        alert("Please enter title and details!");
+        return;
+    }
+
+    const posts = JSON.parse(
+        localStorage.getItem("risingStarPosts") || "[]"
+    );
+
+    posts.unshift({
+        className,
+        type,
+        title,
+        details,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem(
+        "risingStarPosts",
+        JSON.stringify(posts)
+    );
+
+    alert("Post saved successfully!");
+
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postDetails").value = "";
+}
+</script>
+
+<hr>
+
+<hr>
+<h2>🏫 Manage Classes</h2>
+
+<label>New Class Name</label>
+<input type="text" id="newClassName"
+placeholder="Example: Class 11">
+
+<button onclick="addClass()">Create Class</button>
+
+<div id="classList"></div>
+
+<h2>👨‍🎓 Student Management</h2>
+
+<label>Student Name</label>
+<input type="text" id="studentName"
+       placeholder="Enter student name">
+
+<label>Select Class</label>
+<select id="studentClass">
+    <option>Class 6</option>
+    <option>Class 7</option>
+    <option>Class 8</option>
+    <option>Class 9</option>
+    <option>Class 10</option>
+</select>
+
+<button onclick="addStudent()">Add Student</button>
+
+<div id="classList"></div>
+
+<h3>Registered Students</h3>
+<div id="studentList"></div>
+
+<script>
+function addStudent() {
+    const name = document.getElementById("studentName").value.trim();
+    const className = document.getElementById("studentClass").value;
+
+    if (!name) {
+        alert("Please enter student name!");
+        return;
+    }
+
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    students.push({
+        name: name,
+        className: className
+    });
+
+    localStorage.setItem(
+        "risingStarStudents",
+        JSON.stringify(students)
+    );
+
+    document.getElementById("studentName").value = "";
+
+    showStudents();
+    alert("Student added successfully!");
+}
+
+function showStudents() {
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+        const item = document.createElement("div");
+        item.style.margin = "12px 0";
+
+        const name = document.createElement("span");
+        name.textContent = (index + 1) + ". " +
+            student.name + " - " + student.className + " ";
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.style.width = "auto";
+        btn.style.background = "#dc2626";
+        btn.onclick = () => deleteStudent(index);
+
+        item.append(name, btn);
+        list.appendChild(item);
+    });
+
+    if (students.length === 0) {
+        list.textContent = "No students added yet.";
+    }
+}
+
+function deleteStudent(index) {
+    if (!confirm("Are you sure you want to delete this student?")) {
+        return;
+    }
+
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    students.splice(index, 1);
+
+    localStorage.setItem(
+        "risingStarStudents",
+        JSON.stringify(students)
+    );
+
+    showStudents();
+}
+
+
+
+function addClass() {
+    const input = document.getElementById("newClassName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Please enter class name!");
+        return;
+    }
+
+    const classes = JSON.parse(
+        localStorage.getItem("risingStarClasses") ||
+        '["Class 6","Class 7","Class 8","Class 9","Class 10"]'
+    );
+
+    if (classes.includes(name)) {
+        alert("This class already exists!");
+        return;
+    }
+
+    classes.push(name);
+
+    localStorage.setItem(
+        "risingStarClasses",
+        JSON.stringify(classes)
+    );
+
+    input.value = "";
+    showClasses();
+    alert("New class created!");
+}
+
+function showStudents() {
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+        const item = document.createElement("div");
+        item.style.margin = "12px 0";
+
+        const name = document.createElement("span");
+        name.textContent =
+            (index + 1) + ". " + student.name +
+            " - " + student.className + " ";
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.style.width = "auto";
+        btn.style.background = "#dc2626";
+
+        btn.onclick = () => deleteStudent(index);
+
+        item.append(name, btn);
+        list.appendChild(item);
+    });
+
+    if (students.length === 0) {
+        list.textContent = "No students added yet.";
+    }
+}
+
+function deleteStudent(index) {
+    if (!confirm("Are you sure you want to delete this student?")) {
+        return;
+    }
+
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    students.splice(index, 1);
+
+    localStorage.setItem(
+        "risingStarStudents",
+        JSON.stringify(students)
+    );
+
+    showStudents();
+}
+
+
+function showClasses() {
+    const classes = JSON.parse(
+        localStorage.getItem("risingStarClasses") ||
+        '["Class 6","Class 7","Class 8","Class 9","Class 10"]'
+    );
+
+    const list = document.getElementById("classList");
+    list.innerHTML = "";
+
+    classes.forEach(name => {
+        const item = document.createElement("div");
+        item.style.margin = "12px 0";
+
+        const label = document.createElement("span");
+        label.textContent = "🏫 " + name + " ";
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.style.width = "auto";
+        btn.style.background = "#dc2626";
+
+        btn.onclick = () => deleteClass(name);
+
+        item.append(label, btn);
+        list.appendChild(item);
+    });
+
+    ["className", "studentClass"].forEach(id => {
+        const select = document.getElementById(id);
+        if (!select) return;
+
+        const selected = select.value;
+        const first = id === "className"
+            ? '<option value="All Classes">All Classes</option>'
+            : "";
+
+        select.innerHTML = first;
+
+        classes.forEach(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            select.appendChild(option);
+        });
+
+        if ([...select.options].some(o => o.value === selected)) {
+            select.value = selected;
+        }
+    });
+}
+
+function deleteClass(name) {
+    const students = JSON.parse(
+        localStorage.getItem("risingStarStudents") || "[]"
+    );
+
+    if (students.some(student => student.className === name)) {
+        alert("First move all students of this class to another class.");
+        return;
+    }
+
+    if (!confirm("Delete " + name + "?")) return;
+
+    let classes = JSON.parse(
+        localStorage.getItem("risingStarClasses") ||
+        '["Class 6","Class 7","Class 8","Class 9","Class 10"]'
+    );
+
+    classes = classes.filter(item => item !== name);
+
+    localStorage.setItem(
+        "risingStarClasses",
+        JSON.stringify(classes)
+    );
+
+    showClasses();
+}
+
+</script>
+
+</body>
+</html>

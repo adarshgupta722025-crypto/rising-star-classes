@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174ea6">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rising Star Classes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #172033;
+        }
+
+        header {
+            background: linear-gradient(120deg, #14213d, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin: 0;
+        }
+
+        header p {
+            margin-top: 10px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Rising Star Classes</h1>
+        <p>Guidance by Shantanu Rai Sir</p>
+    </header>
+
+    <main>
+
+        <div class="panel">
+            <h2>Welcome, Students! 👋</h2>
+            <p>Welcome to Rising Star Classes Student Portal.</p>
+
+            <h3>Choose Your Class</h3>
+
+            <select id="classSelect">
+                <option>Choose Class</option>
+                <option>Class 6</option>
+                <option>Class 7</option>
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option>Class 10</option>
+            </select>
+        </div>
+
+        <div class="panel">
+            <h2>📢 Notices</h2>
+            <p id="notices">No notices available.</p>
+        </div>
+
+        <div class="panel">
+            <h2>📚 Notes</h2>
+            <p id="notes">No notes available.</p>
+        </div>
+
+        <div class="panel">
+            <h2>✍️ Homework</h2>
+            <p id="homework">No homework available.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Rising Star Classes
+    </footer>
+<script src="student.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("App Ready!"))
+      .catch((error) => console.log("Service Worker Error:", error));
+  });
+}
+</script>
+</body>
+</html>
